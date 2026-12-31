@@ -80,9 +80,9 @@ ComputerVision-Lab08/
 
 在 PyCharm 中打开项目后，IDE 自动将项目内的 `.venv` 识别为 Python 3.13 解释器。点击运行按钮，控制台输出的 Torchvision、Matplotlib、设备类型、随机种子和 MNIST 样本数如下。
 
-![PyCharm 环境、导入语句和运行输出](docs/images/01-environment-and-imports.png)
+<img width="1366" height="769" alt="image" src="https://github.com/user-attachments/assets/ef3689e9-ab8b-4ba0-a404-e0333a6c0e3b" />
 
-*图 1　真实运行截图：项目解释器、依赖导入以及环境检查输出。*
+*图 1　
 
 ## 四、实验步骤与代码
 
@@ -143,11 +143,9 @@ class Autoencoder(nn.Module):
 
 该网络共有 `218,192` 个可训练参数。隐藏层使用 ReLU，最后一层使用 Sigmoid，使输出连续落在 `[0, 1]` 内，与归一化后的像素范围一致。
 
-![PyCharm 中的 Autoencoder 类和优化器实例化代码](docs/images/02-autoencoder-model-and-optimizer.png)
+<img width="1387" height="818" alt="image" src="https://github.com/user-attachments/assets/31a31844-7829-434d-89f7-77ebe046abdd" />
 
-*图 2　真实 PyCharm 截图：编码器、解码器、前向传播以及损失函数和优化器的实例化。*
-
-### 4.3 实例化模型并加载 MNIST
+*图 2　
 
 模型使用 `nn.MSELoss()` 作为重建损失，优化器使用学习率为 `1e-3` 的 Adam。训练集只做 `ToTensor()` 变换，不使用数据增强，因为本实验目标是尽可能忠实地重建输入。`DataLoader` 的批大小为 64，并启用随机打乱。
 
@@ -174,9 +172,9 @@ train_loader = DataLoader(
 
 实际加载到的训练集为 60,000 张 28 × 28 灰度图。标签在下游没有参与重建损失计算，因此读取批次时写作 `inputs, _ = data` 或 `for inputs, _ in train_loader`。
 
-![PyCharm 中的模型实例化、MNIST 加载和 DataLoader 配置](docs/images/03-model-setup-and-data-loading.png)
+<img width="1387" height="818" alt="image" src="https://github.com/user-attachments/assets/1d0388ce-4aa9-4250-80c6-938c7b9e97f1" />
 
-*图 3　真实 PyCharm 截图：MSELoss、Adam、MNIST 数据集和 DataLoader。*
+*图 3　
 
 ### 4.4 前向传播、反向传播与训练
 
@@ -213,18 +211,18 @@ def train_one_epoch() -> float:
 
 外层的 `for epoch in range(NUM_EPOCHS)` 重复执行 20 轮；每轮结束后把轮次、平均 MSE 和耗时写入 `results/training_log.csv`，并立即刷新到磁盘。
 
-![PyCharm 中的训练函数和反向传播代码](docs/images/04-training-code.png)
+<img width="1387" height="818" alt="image" src="https://github.com/user-attachments/assets/1d2ae10e-ec4d-4532-b415-efc4a4c37416" />
 
-*图 4　真实 PyCharm 截图：批次读取、前向传播、MSE、梯度清零、反向传播和参数更新。*
 
+*图 4　
 > 与参考代码的细微差别：参考代码直接打印每轮最后一个批次的 `loss.item()`；本实验保留相同的网络、损失、优化器、批大小和训练轮数，但改为打印整轮 60,000 个样本的加权平均 MSE，并额外记录逐轮结果。这使不同轮次的损失更容易比较，也使报告中的数值可由 CSV 复核。
 
 最终运行结果见图 5。控制台显示最后一轮平均 MSE 为 `0.004986`，20 轮共训练 `306.03 s`，随后正常保存日志和图片；关闭 Matplotlib 结果窗口后，PyCharm 输出“进程已结束，退出代码为 0”。
 
-![PyCharm 最终训练日志和退出码](docs/images/07-final-training-log.png)
+<img width="1387" height="818" alt="image" src="https://github.com/user-attachments/assets/f1cb12f5-d057-404b-b5e8-efb386b9aed7" />
 
-*图 5　真实 PyCharm 最终日志：第 20 轮损失、总耗时、输出文件以及退出代码 0。*
 
+*图 5　
 ### 4.5 可视化原始图像与重建图像
 
 可视化前调用 `model.eval()`，并在 `torch.no_grad()` 上下文中推理，关闭训练模式并避免计算梯度。重建结果先移回 CPU，再恢复为 `[B, 1, 28, 28]`。画布由 2 行 5 列子图组成：上行为原始图像，下行为对应重建图像。
@@ -281,15 +279,16 @@ figure.savefig(
 plt.show()
 ```
 
-![PyCharm 中的重建可视化代码](docs/images/05-visualization-code.png)
+<img width="1502" height="571" alt="image" src="https://github.com/user-attachments/assets/82e63e3b-13bf-48c9-9eac-ad10ac3dc673" />
 
-*图 6　真实 PyCharm 截图：评估模式、关闭梯度以及将重建结果恢复为图像尺寸。*
 
-![实验真实弹出的 Matplotlib 重建结果窗口](docs/images/06-reconstruction-window.png)
+*图 6
+
+<img width="1502" height="571" alt="image" src="https://github.com/user-attachments/assets/f4af9d5a-6a74-4c06-8177-3cb2b23da26e" />
 
 *图 7　真实 Matplotlib 窗口截图：上方为原始数字 3、1、8、8、4，下方为同一批图像的模型重建结果。*
 
-程序另保存了一份不带窗口边框的高清结果：[results/reconstruction.png](results/reconstruction.png)。
+程序另保存了一份不带窗口边框的高清结果：<img width="2729" height="990" alt="image" src="https://github.com/user-attachments/assets/93e30345-4de3-4005-874d-b3c146219dc5" />
 
 ## 五、实验结果与分析
 
