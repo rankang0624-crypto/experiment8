@@ -51,7 +51,7 @@ $$
 | Matplotlib | 3.11.2 |
 | 随机种子 | 42 |
 
-依赖文件 [`requirements.txt`](requirements.txt) 的内容如下：
+依赖文件 [`requirements.txt`] 的内容如下：
 
 ```text
 torch==2.16.0
