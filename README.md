@@ -26,14 +26,6 @@ $$
   → 全连接 784 → Sigmoid      （解码器，输出位于 [0, 1]）
 ```
 
-MNIST 像素经 `ToTensor()` 归一化到 `[0, 1]`，因此输出层使用 Sigmoid。训练目标为均方误差：
-
-$$
-\mathcal{L}_{\mathrm{MSE}}
-=\frac{1}{N}\sum_{i=1}^{N}\left(x_i-\hat{x}_i\right)^2
-$$
-
-实验中编码器把 784 维输入压缩到 64 维，压缩倍数为 `784 / 64 = 12.25`。隐层容量有限，模型必须保留重建数字所需的主要笔画和轮廓信息。
 
 ## 三、实验环境与项目结构
 
@@ -294,7 +286,7 @@ plt.show()
 
 ### 5.1 训练结果
 
-下表数据直接来自本次运行生成的 [`results/training_log.csv`](results/training_log.csv)。
+下表数据直接来自本次运行生成的 [`results/training_log.csv`]
 
 | 指标 | 实际结果 |
 |---|---:|
