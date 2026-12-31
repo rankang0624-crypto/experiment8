@@ -279,7 +279,7 @@ figure.savefig(
 plt.show()
 ```
 
-<img width="1502" height="571" alt="image" src="https://github.com/user-attachments/assets/82e63e3b-13bf-48c9-9eac-ad10ac3dc673" />
+<img width="1387" height="818" alt="image" src="https://github.com/user-attachments/assets/b407d52b-9aba-42a2-9ce5-61ef86cf9f64" />
 
 
 *图 6
